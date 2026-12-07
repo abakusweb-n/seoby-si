@@ -1,5 +1,8 @@
 # seoby.si Docker pilot on Plesk
 
+The pilot now uses [Cloudflare Workers](cloudflare/README.md). This Docker runbook
+is retained as an alternative; no application deployment to VPS8 has been made.
+
 The `seoby` branch contains our deployment additions. `main` stays aligned with
 upstream. The initial app is unchanged OpenSEO v0.1.34, source commit
 `67c22388ece0ed8a7cdc0ea99120875263459a53`. The image is pinned by digest in
