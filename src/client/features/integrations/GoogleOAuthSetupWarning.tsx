@@ -1,3 +1,4 @@
+import { APP_DISPLAY_NAME } from "@/shared/branding";
 import { WarningIcon, InfoIcon } from "@phosphor-icons/react";
 import { SafeExternalLink } from "@/client/components/SafeExternalLink";
 import { isEveryAppClientAuthMode } from "@/lib/auth-mode";
@@ -50,7 +51,7 @@ export function GoogleOAuthSetupWarning({
       <div className="o-ws-note-text">
         <p>
           <b>Google OAuth client not configured.</b> Add your Google client ID
-          and secret to this OpenSEO deployment before connecting{" "}
+          and secret to this {APP_DISPLAY_NAME} deployment before connecting{" "}
           {integrationName}.
         </p>
         <p>

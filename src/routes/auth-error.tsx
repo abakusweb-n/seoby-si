@@ -1,3 +1,4 @@
+import { APP_DISPLAY_NAME } from "@/shared/branding";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { cn } from "cn";
@@ -37,7 +38,7 @@ function AuthErrorPage() {
         }
       >
         <Link to="/" className={cn(btnClass("secondary", "lg"), "w-full")}>
-          Back to OpenSEO
+          Back to {APP_DISPLAY_NAME}
         </Link>
       </AuthPageCard>
     </AuthPageShell>

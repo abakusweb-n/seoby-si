@@ -1,3 +1,4 @@
+import { APP_DISPLAY_NAME } from "@/shared/branding";
 import type { ReactNode } from "react";
 import { cn } from "cn";
 import { Spinner } from "@/client/components/optic";
@@ -48,7 +49,7 @@ export function StatusScreen({
         {logo ? (
           <img
             src="/transparent-logo.png"
-            alt="OpenSEO"
+            alt={APP_DISPLAY_NAME}
             className="size-10 rounded-lg"
           />
         ) : null}

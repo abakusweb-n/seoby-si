@@ -1,3 +1,4 @@
+import { APP_DISPLAY_NAME } from "@/shared/branding";
 import * as React from "react";
 import { projectsQueryOptions } from "@/client/features/projects/projectQueries";
 import { Link, useLocation } from "@tanstack/react-router";
@@ -161,7 +162,7 @@ function MobileTopBar() {
         <SidebarSimpleIcon aria-hidden />
       </button>
       <Link to="/" className="ml-1 font-semibold text-foreground">
-        OpenSEO
+        {APP_DISPLAY_NAME}
       </Link>
     </div>
   );

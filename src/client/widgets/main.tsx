@@ -1,3 +1,4 @@
+import { APP_DISPLAY_NAME } from "@/shared/branding";
 import { createRoot } from "react-dom/client";
 import { IconContext } from "@phosphor-icons/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -57,7 +58,7 @@ function WidgetBody({ host }: { host: WidgetHost }) {
       {!snapshot && !host.error ? (
         <div role="status" aria-busy="true" className="space-y-3">
           <span className="text-sm text-muted-foreground">
-            Loading OpenSEO results…
+            Loading {APP_DISPLAY_NAME} results…
           </span>
           <Skeleton className="h-10" />
           <Skeleton className="h-24" />
@@ -92,14 +93,14 @@ function McpWidget() {
   return (
     <main className="space-y-4 p-4">
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
-        <span className="font-medium">OpenSEO</span>
+        <span className="font-medium">{APP_DISPLAY_NAME}</span>
         {appUrl && (
           <Button
             variant="ghost"
             disabled={!host.isConnected || host.busy}
             onClick={() => host.open(appUrl)}
           >
-            Open in OpenSEO
+            Open in {APP_DISPLAY_NAME}
             <ArrowSquareOutIcon />
           </Button>
         )}
@@ -129,7 +130,7 @@ function EmbedWidgets({ page }: { page: EmbedPage }) {
   return (
     <main className="space-y-8 p-4">
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
-        <span className="font-medium">OpenSEO</span>
+        <span className="font-medium">{APP_DISPLAY_NAME}</span>
         <Button variant="ghost" onClick={() => window.location.reload()}>
           <ArrowClockwiseIcon />
           Refresh

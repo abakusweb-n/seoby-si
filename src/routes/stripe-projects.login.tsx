@@ -1,3 +1,4 @@
+import { APP_DISPLAY_NAME } from "@/shared/branding";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
@@ -80,7 +81,7 @@ function StripeProjectsLoginPage() {
   return (
     <AuthPageShell>
       <AuthPageCard
-        title="Sign in to OpenSEO"
+        title={`Sign in to ${APP_DISPLAY_NAME}`}
         helperText={`You opened this from Stripe Projects. You'll be signed in as ${account.email}.`}
       >
         <Btn

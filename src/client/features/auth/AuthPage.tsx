@@ -1,3 +1,4 @@
+import { APP_DISPLAY_NAME } from "@/shared/branding";
 import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import { Btn } from "@/client/components/optic";
@@ -196,11 +197,10 @@ export function AuthPageCard({
   return (
     <div className="o-auth-card">
       <div className="o-auth-head">
-        <img
-          src="/transparent-logo.png"
-          alt="OpenSEO"
-          className="o-auth-logo"
-        />
+        <div className="o-ob-brand mb-3">
+          <img src="/transparent-logo.png" alt="" />
+          {APP_DISPLAY_NAME}
+        </div>
         <h1 className="o-auth-title">{title}</h1>
         {helperText ? <p className="o-auth-helper">{helperText}</p> : null}
       </div>

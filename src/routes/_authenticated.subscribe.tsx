@@ -1,3 +1,4 @@
+import { APP_DISPLAY_NAME } from "@/shared/branding";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -288,7 +289,7 @@ function SubscribePage() {
         <div className="o-plan-head">
           <img
             src="/transparent-logo.png"
-            alt="OpenSEO"
+            alt={APP_DISPLAY_NAME}
             className="o-auth-logo"
           />
           <h1>
@@ -297,8 +298,8 @@ function SubscribePage() {
               : isUpgradeFlow
                 ? "Upgrade your plan"
                 : firstName
-                  ? `Welcome to OpenSEO, ${firstName}!`
-                  : "Welcome to OpenSEO!"}
+                  ? `Welcome to ${APP_DISPLAY_NAME}, ${firstName}!`
+                  : `Welcome to ${APP_DISPLAY_NAME}!`}
           </h1>
           <p>
             SEO on your terms. All your SEO tools in one place at a fair price.

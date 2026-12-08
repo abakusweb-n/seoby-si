@@ -1,3 +1,4 @@
+import { APP_DISPLAY_NAME } from "@/shared/branding";
 import * as React from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -122,8 +123,9 @@ export function GscReEngagementModal({
               Connect Google Search Console
             </DialogTitle>
             <DialogDescription className="o-dialog-body">
-              Bring your real clicks, impressions, and rankings into OpenSEO and
-              query them from Claude or Codex over MCP. It never uses credits.
+              Bring your real clicks, impressions, and rankings into{" "}
+              {APP_DISPLAY_NAME} and query them from Claude or Codex over MCP.
+              It never uses credits.
             </DialogDescription>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { APP_DISPLAY_NAME } from "@/shared/branding";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { z } from "zod";
@@ -68,11 +69,11 @@ function ConnectPage() {
   return (
     <AuthPageShell>
       <AuthPageCard
-        title="Connecting OpenSEO"
+        title={`Connecting ${APP_DISPLAY_NAME}`}
         helperText="This takes a few seconds. You'll go back to your AI app when it's done."
         footer={
           <p>
-            Already have an OpenSEO account?{" "}
+            Already have a {APP_DISPLAY_NAME} account?{" "}
             <a href={signInHref} className="o-auth-link">
               Sign in
             </a>

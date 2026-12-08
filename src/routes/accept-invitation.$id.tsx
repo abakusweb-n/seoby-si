@@ -1,3 +1,4 @@
+import { APP_DISPLAY_NAME } from "@/shared/branding";
 import { useQuery } from "@tanstack/react-query";
 import { cn } from "cn";
 import { Btn, btnClass, Spinner } from "@/client/components/optic";
@@ -47,9 +48,9 @@ function SignedOutInvitationCard({ invitationId }: { invitationId: string }) {
   return (
     <AuthPageCard title="You&rsquo;re invited">
       <p className="o-auth-text">
-        You&rsquo;ve been invited to join an organization on OpenSEO. Sign in
-        with the email address that received the invitation, or create an
-        account with it, to accept.
+        You&rsquo;ve been invited to join an organization on {APP_DISPLAY_NAME}.
+        Sign in with the email address that received the invitation, or create
+        an account with it, to accept.
       </p>
       <div className="flex flex-col gap-2">
         <Link
@@ -215,7 +216,8 @@ function InvitationCard({
     <AuthPageCard title="Join organization">
       <p className="o-auth-text">
         <b data-ph-mask>{invitationQuery.data.inviterEmail}</b> invited you to
-        join <b>{invitationQuery.data.organizationName}</b> on OpenSEO.
+        join <b>{invitationQuery.data.organizationName}</b> on{" "}
+        {APP_DISPLAY_NAME}.
       </p>
       {actionError ? <Note tone="bad">{actionError}</Note> : null}
       <div className="flex flex-col gap-2">

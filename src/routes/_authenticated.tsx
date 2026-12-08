@@ -1,3 +1,4 @@
+import { APP_DISPLAY_NAME } from "@/shared/branding";
 import {
   Link,
   Outlet,
@@ -34,7 +35,7 @@ function AuthenticatedShellLayout() {
           helperText="This page isn't available right now."
         >
           <Link to="/" className={cn(btnClass("secondary", "lg"), "w-full")}>
-            Back to OpenSEO
+            Back to {APP_DISPLAY_NAME}
           </Link>
         </AuthPageCard>
       </AuthPageShell>

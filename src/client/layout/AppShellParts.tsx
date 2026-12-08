@@ -1,3 +1,4 @@
+import { APP_DISPLAY_NAME } from "@/shared/branding";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -37,8 +38,9 @@ function SeoApiStatusBanners({
             </>
           ) : (
             <>
-              Setup needed: add your DataForSEO API key to use OpenSEO features.
-              See the quick steps on the {helpLink}.
+              Setup needed: add your DataForSEO API key to use{" "}
+              {APP_DISPLAY_NAME} features. See the quick steps on the {helpLink}
+              .
             </>
           )}
         </AppBanner>
@@ -117,7 +119,7 @@ function MissingSeoSetupModal({ onClose }: { onClose: () => void }) {
             <code>TREG_API_TOKEN</code> to use treg instead.
           </>
         ) : (
-          "Add your DataForSEO API key to start using OpenSEO."
+          `Add your DataForSEO API key to start using ${APP_DISPLAY_NAME}.`
         )
       }
       actions={

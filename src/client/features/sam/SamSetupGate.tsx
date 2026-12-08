@@ -1,3 +1,4 @@
+import { APP_DISPLAY_NAME } from "@/shared/branding";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowSquareOutIcon,
@@ -47,18 +48,18 @@ export function SamSetupGate({
     >
       {isEveryAppClientAuthMode() ? (
         <p>
-          SAM, OpenSEO&apos;s in-app AI agent, uses OpenRouter through your
-          Every App gateway. An admin creates a key on OpenRouter and sets it on
-          the gateway with{" "}
+          SAM, {APP_DISPLAY_NAME}&apos;s in-app AI agent, uses OpenRouter
+          through your Every App gateway. An admin creates a key on OpenRouter
+          and sets it on the gateway with{" "}
           <code>pnpm everyapp secret set OPENROUTER_API_KEY</code>, then
           confirms here.
         </p>
       ) : (
         <p>
-          SAM, OpenSEO&apos;s in-app AI agent, needs an OpenRouter API key.
-          Create a key on OpenRouter, set it as the{" "}
-          <code>OPENROUTER_API_KEY</code> environment variable, restart OpenSEO,
-          then confirm here.
+          SAM, {APP_DISPLAY_NAME}&apos;s in-app AI agent, needs an OpenRouter
+          API key. Create a key on OpenRouter, set it as the{" "}
+          <code>OPENROUTER_API_KEY</code> environment variable, restart{" "}
+          {APP_DISPLAY_NAME}, then confirm here.
         </p>
       )}
       <p className="o-sam-gate-note">

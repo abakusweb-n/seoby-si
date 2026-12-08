@@ -1,3 +1,4 @@
+import { APP_DISPLAY_NAME } from "@/shared/branding";
 import { ACCOUNT_DELETION_SCHEDULED_ERROR } from "@/shared/account-deletion";
 import { CHATGPT_EMAIL_NOT_VERIFIED_CODE } from "@/shared/chatgpt-sign-in";
 import { SIGN_UP_EMAIL_REFUSED_CODE } from "@/shared/sign-up-email";
@@ -39,8 +40,7 @@ export function googleAuthErrorCopy(
     case CHATGPT_EMAIL_NOT_VERIFIED_CODE:
       return {
         title: "Verify your email with ChatGPT first",
-        description:
-          "OpenAI hasn't verified the email on your ChatGPT account, so we can't create an OpenSEO account from it. Verify it in ChatGPT, or sign up with Google or email.",
+        description: `OpenAI hasn't verified the email on your ChatGPT account, so we can't create a ${APP_DISPLAY_NAME} account from it. Verify it in ChatGPT, or sign up with Google or email.`,
       };
     case SIGN_UP_EMAIL_REFUSED_CODE:
       return {
@@ -62,7 +62,7 @@ export function googleAuthErrorCopy(
     case "scope_not_granted":
       return {
         title: `${what} is missing a permission`,
-        description: `OpenSEO didn't get access to your ${providerLabel ?? "Google"} data because a box on Google's permission screen wasn't checked. Try again and check every box before you continue.`,
+        description: `${APP_DISPLAY_NAME} didn't get access to your ${providerLabel ?? "Google"} data because a box on Google's permission screen wasn't checked. Try again and check every box before you continue.`,
       };
     case "connection_save_failed":
       return {

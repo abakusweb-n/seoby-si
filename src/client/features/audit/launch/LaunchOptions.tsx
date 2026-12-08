@@ -1,3 +1,4 @@
+import { APP_DISPLAY_NAME } from "@/shared/branding";
 import { useId, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { useStore } from "@tanstack/react-form";
@@ -232,7 +233,8 @@ function RenderHelp({
     return (
       <>
         This deployment has no browser, so rendering needs a Context.dev API
-        key. Set <code>CONTEXT_API_KEY</code>, restart OpenSEO, then reload.{" "}
+        key. Set <code>CONTEXT_API_KEY</code>, restart {APP_DISPLAY_NAME}, then
+        reload.{" "}
         <a
           href="https://github.com/every-app/open-seo/blob/main/docs/SELF_HOSTING_CLOUDFLARE_OPERATIONS.md#render-javascript-in-site-audits"
           target="_blank"

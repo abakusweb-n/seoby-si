@@ -1,3 +1,4 @@
+import { APP_DISPLAY_NAME } from "@/shared/branding";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   CommandBlock,
@@ -40,11 +41,11 @@ function DataforseoApiKeyHelpPage() {
       title="Set up your DataForSEO API key"
       intro={
         <>
-          OpenSEO needs the <code>DATAFORSEO_API_KEY</code> secret before
-          keyword, domain, and SEO data workflows can run.
+          {APP_DISPLAY_NAME} needs the <code>DATAFORSEO_API_KEY</code> secret
+          before keyword, domain, and SEO data workflows can run.
         </>
       }
-      everyAppIntro="OpenSEO's keyword, domain, backlink and rank data comes from DataForSEO. On Every App the gateway holds the key once, for every app."
+      everyAppIntro={`${APP_DISPLAY_NAME}'s keyword, domain, backlink and rank data comes from DataForSEO. On Every App the gateway holds the key once, for every app.`}
       secretName="DATAFORSEO_API_KEY"
       steps={
         <>
@@ -65,7 +66,9 @@ function DataforseoApiKeyHelpPage() {
             the value:
             <CommandBlock command="pnpm everyapp secret set DATAFORSEO_API_KEY" />
           </li>
-          <li>Reload OpenSEO: it uses the key on its next request.</li>
+          <li>
+            Reload {APP_DISPLAY_NAME}: it uses the key on its next request.
+          </li>
           <li>
             No DataForSEO account? Create a team at{" "}
             <a

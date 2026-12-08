@@ -1,3 +1,4 @@
+import { APP_DISPLAY_NAME } from "@/shared/branding";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { TerminalWindowIcon, PlugsIcon } from "@phosphor-icons/react";
 import { useState } from "react";
@@ -91,7 +92,7 @@ export function McpConnectionsSettings() {
     <Section
       title="Connected agents"
       count={connectionsQuery.data?.length || undefined}
-      description="AI clients signed in to OpenSEO with OAuth or added through Stripe Projects."
+      description={`AI clients signed in to ${APP_DISPLAY_NAME} with OAuth or added through Stripe Projects.`}
       flush
     >
       {connectionsQuery.isPending ? (
@@ -141,7 +142,7 @@ export function McpConnectionsSettings() {
           onConfirm={() => disconnectMutation.mutate(disconnecting)}
         >
           {disconnecting.kind === "oauth"
-            ? "It will have to sign in to OpenSEO again."
+            ? `It will have to sign in to ${APP_DISPLAY_NAME} again.`
             : "Stripe can't create new keys, and the keys it created stop working. Run stripe projects add openseo/api to connect again."}
         </ConfirmAction>
       ) : null}
