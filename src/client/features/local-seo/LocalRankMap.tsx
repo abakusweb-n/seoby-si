@@ -9,18 +9,16 @@ import { LocalPointStatus, localPointLabel } from "@/shared/local-seo";
 import { GoogleMapsTiles } from "./GoogleMapsTiles";
 import { rankBand } from "./LocalParts";
 import type { LocalGridDisplayPoint } from "./LocalRankGrid";
-
-// Room around the pin centres. The bottom clears the Google Maps logo and
-// copyright line plus a pin's radius, so corner pins are never covered.
-const GRID_PADDING = {
-  paddingTopLeft: [36, 32] as [number, number],
-  paddingBottomRight: [36, 60] as [number, number],
-};
+import {
+  fitLocalGrid,
+  LOCAL_GRID_PADDING,
+  LOCAL_MAP_ZOOM_LIMITS,
+} from "./mapViewport";
 
 /** Keeps the whole grid in view when the map's container changes size. */
 function FitGridOnResize({ bounds }: { bounds: LatLngBoundsExpression }) {
   const map = useMap();
-  useMapEvents({ resize: () => map.fitBounds(bounds, GRID_PADDING) });
+  useMapEvents({ resize: () => fitLocalGrid(map, bounds) });
   return null;
 }
 
@@ -50,8 +48,9 @@ export default function LocalRankMap({
   );
   return (
     <MapContainer
+      {...LOCAL_MAP_ZOOM_LIMITS}
       bounds={bounds}
-      boundsOptions={GRID_PADDING}
+      boundsOptions={LOCAL_GRID_PADDING}
       // Whole zoom steps double the grid's size, so the next step often
       // doesn't fit and the pins overlap. Any zoom lets the grid fill the map.
       zoomSnap={0}

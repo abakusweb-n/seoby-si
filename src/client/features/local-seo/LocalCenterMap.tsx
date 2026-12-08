@@ -3,6 +3,7 @@ import { divIcon, type LatLng, type Marker as LeafletMarker } from "leaflet";
 import { MapContainer, Marker, useMapEvents } from "react-leaflet";
 import { buildLocalGrid } from "@/shared/local-seo";
 import { GoogleMapsTiles } from "./GoogleMapsTiles";
+import { LOCAL_MAP_ZOOM_LIMITS } from "./mapViewport";
 
 export type LocalCenter = { latitude: number; longitude: number };
 
@@ -52,6 +53,7 @@ export default function LocalCenterMap({
   const points = buildLocalGrid(center, gridSize, spacingKm);
   return (
     <MapContainer
+      {...LOCAL_MAP_ZOOM_LIMITS}
       bounds={points.map((point) => [point.latitude, point.longitude])}
       boundsOptions={{ padding: [28, 28] }}
       scrollWheelZoom={false}

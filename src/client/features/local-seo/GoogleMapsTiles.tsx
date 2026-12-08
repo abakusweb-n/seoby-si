@@ -1,25 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { DomEvent, type Map } from "leaflet";
+import { keepPreviousData, skipToken, useQuery } from "@tanstack/react-query";
+import { DomEvent } from "leaflet";
 import { MapPinIcon, ArrowClockwiseIcon } from "@phosphor-icons/react";
 import { TileLayer, useMap, useMapEvents } from "react-leaflet";
 import { getLocalMapCopyright } from "@/serverFunctions/google-maps";
-import type { GoogleMapsViewport } from "@/types/schemas/google-maps";
+import { readLocalMapViewport } from "./mapViewport";
 import googleMapsLogo from "./google-maps-logo.svg";
-
-function readViewport(map: Map): GoogleMapsViewport {
-  const bounds = map.getBounds();
-  const southWest = map.wrapLatLng(bounds.getSouthWest());
-  const northEast = map.wrapLatLng(bounds.getNorthEast());
-  return {
-    // Tiles are drawn at the nearest whole zoom, which is what the copyright covers.
-    zoom: Math.round(map.getZoom()),
-    north: Math.min(85.0511287798, northEast.lat),
-    south: Math.max(-85.0511287798, southWest.lat),
-    east: northEast.lng,
-    west: southWest.lng,
-  };
-}
 
 /**
  * Google's tiles, logo and copyright line. When the tiles can't load, the pins
@@ -28,12 +14,14 @@ function readViewport(map: Map): GoogleMapsViewport {
 export function GoogleMapsTiles({ projectId }: { projectId: string }) {
   const map = useMap();
   const note = useRef<HTMLDivElement>(null);
-  const [viewport, setViewport] = useState(() => readViewport(map));
+  const [viewport, setViewport] = useState(() => readLocalMapViewport(map));
   // The map only moves when its container resizes and the grid is refitted.
-  useMapEvents({ moveend: () => setViewport(readViewport(map)) });
+  useMapEvents({ moveend: () => setViewport(readLocalMapViewport(map)) });
   const copyright = useQuery({
     queryKey: ["localSeo", projectId, "map-copyright", viewport],
-    queryFn: () => getLocalMapCopyright({ data: { projectId, viewport } }),
+    queryFn: viewport
+      ? () => getLocalMapCopyright({ data: { projectId, viewport } })
+      : skipToken,
     // Copyright is used only for the current viewport; do not retain old views,
     // but keep showing the last one so the tiles stay mounted while it loads.
     gcTime: 0,
@@ -47,6 +35,7 @@ export function GoogleMapsTiles({ projectId }: { projectId: string }) {
     if (note.current) DomEvent.disableClickPropagation(note.current);
   }, [copyright.isError]);
 
+  if (!viewport) return null;
   if (copyright.isError) {
     // In the room kept for Google's logo, so it never covers a pin.
     return (

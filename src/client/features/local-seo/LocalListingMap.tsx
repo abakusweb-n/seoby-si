@@ -3,6 +3,7 @@ import { divIcon, type LatLngBoundsExpression } from "leaflet";
 import { MapContainer, Marker } from "react-leaflet";
 import { GoogleMapsTiles } from "./GoogleMapsTiles";
 import type { Listing } from "./LocalListingChoices";
+import { LOCAL_MAP_ZOOM_LIMITS } from "./mapViewport";
 
 function listingIcon(number: number, on: boolean) {
   return divIcon({
@@ -31,6 +32,7 @@ export default function LocalListingMap({
   );
   return (
     <MapContainer
+      {...LOCAL_MAP_ZOOM_LIMITS}
       bounds={bounds}
       boundsOptions={{ padding: [36, 36], maxZoom: 15 }}
       scrollWheelZoom={false}
